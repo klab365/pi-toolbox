@@ -3,7 +3,8 @@
     "packages/pi-skill-azure-devops": {
       "component": "pi-skill-azure-devops",
       "release-type": "node",
-      "package-name": "@klab365/pi-skill-azure-devops"
+      "package-name": "@klab365/pi-skill-azure-devops",
+      "changelog-path": "CHANGELOG.md"
     }
   },
   "include-component-in-tag": true

@@ -2,13 +2,13 @@
 
 ## Tests
 
-Run all offline package tests and validate publishable tarballs before opening a pull request:
+Run all package tests—including the read-only Azure DevOps integration test—and validate publishable tarballs before opening a pull request:
 
 ```bash
 mise run tests
 ```
 
-Live Azure DevOps integration tests are opt-in and require a read-only PAT; do not run them in untrusted pull requests.
+The Azure integration test requires `AZDO_PAT` with **Code: Read**, `AZDO_ORG`, `AZDO_PROJECT`, and an active PR in the configured project. Do not expose credentials to untrusted pull requests.
 
 ## Commits and releases
 

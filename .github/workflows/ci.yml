@@ -12,9 +12,14 @@ jobs:
   test:
     name: Test packages
     runs-on: ubuntu-latest
+    env:
+      AZDO_PAT: ${{ secrets.AZDO_PAT }}
+      AZDO_ORG: ${{ vars.AZDO_ORG || secrets.AZDO_ORG }}
+      AZDO_PROJECT: ${{ vars.AZDO_PROJECT || secrets.AZDO_PROJECT }}
     steps:
       - uses: actions/checkout@v4
-
+      - name: Ensure optional local dotenv exists
+        run: touch .env
       - uses: jdx/mise-action@v2
         with:
           install: true

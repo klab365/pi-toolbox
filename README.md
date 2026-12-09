@@ -17,15 +17,14 @@ pi install npm:@klab365/pi-skill-azure-devops
 
 ## Releases and CI
 
-GitHub Actions runs the offline package tests on pull requests and pushes to `main`. Release Please manages independent package versions and changelogs. When a package release is created, its package is published publicly to npm.
+GitHub Actions runs `mise run tests` on pull requests and pushes to `main`. This task runs each package's tests—including the read-only Azure DevOps live test—and validates its npm tarball. The Azure test needs `AZDO_PAT` with **Code: Read** and an active PR in the configured project.
 
-Run all offline package tests and validate npm tarballs locally with `mise run tests`; GitHub Actions uses the same task. The read-only Azure integration check is available locally with `mise run test-azdo` and is not part of CI.
+Release Please manages independent package versions and changelogs. Each package gets its own `packages/<package>/CHANGELOG.md`; `changelog-path: "CHANGELOG.md"` is relative to that package's path in `.release-please-config.json`. When a package release is created, it is published publicly to npm.
 
-Repository setup required before publishing:
+GitHub Actions configuration:
 
-- Create the GitHub repository under `klab365` and push the `main` branch.
-- Add an npm access token as the GitHub Actions secret `NPM_TOKEN`.
-- Choose a distributable license for the package; it currently declares `UNLICENSED`.
+- Secrets: `AZDO_PAT` and `NPM_TOKEN`.
+- Organization/project: `AZDO_ORG` and `AZDO_PROJECT` as Actions variables or secrets.
 
 ## Ollama Cloud model
 

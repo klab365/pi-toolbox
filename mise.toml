@@ -6,7 +6,7 @@ python = "3.14"
 _.file = '.env'
 
 [tasks.tests]
-description = "Run package tests and validate each npm package tarball"
+description = "Run package tests, including live integrations, and validate npm tarballs"
 run = """
 set -e
 for package in packages/*; do
@@ -15,7 +15,3 @@ for package in packages/*; do
   (cd "$package" && npm pack --dry-run)
 done
 """
-
-[tasks.test-azdo]
-description = "Run the opt-in, read-only Azure DevOps integration test"
-run = "npm run test:azdo --prefix packages/pi-skill-azure-devops"

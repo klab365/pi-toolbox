@@ -26,22 +26,12 @@ See `skills/azure-devops/SKILL.md` for detailed usage and safety guidance.
 
 ## Tests
 
-Run offline tests for every package and validate their npm tarballs from the repository root:
+Run all package tests and validate npm tarballs from the repository root:
 
 ```bash
 mise run tests
 ```
 
-For this package only, run `npm test --prefix packages/pi-skill-azure-devops`. No third-party test dependencies are required.
+This includes the live read-only Azure DevOps test, which discovers an active PR and invokes the package's `azdo-prs.py show` command. Set `AZDO_PAT`, `AZDO_ORG`, and `AZDO_PROJECT` in `.env`; the PAT needs **Code: Read**, and the project must have an active PR. The test fails if credentials, access, or test data are missing. No LLM is used.
 
-### Live Azure DevOps integration test
-
-This test discovers an active PR in the configured project and invokes the package's `azdo-prs.py show` command against Azure DevOps. It is read-only and requires a PAT with **Code: Read** plus an active PR in the project. It does not call an LLM.
-
-```bash
-mise run test-azdo
-```
-
-Set `AZDO_ORG` and `AZDO_PROJECT` in `.env` first if they are not already configured.
-
-The test fails if authentication, project access, or an active PR is unavailable. The regular `npm test` suite remains offline.
+The same test suite can be run for this package with `npm test --prefix packages/pi-skill-azure-devops`. No third-party test dependencies are required.
