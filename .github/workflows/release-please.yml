@@ -3,6 +3,14 @@ name: Release
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package directory to publish
+        required: true
+        type: choice
+        options:
+          - packages/pi-skill-azure-devops
 
 permissions:
   contents: write
@@ -10,6 +18,7 @@ permissions:
 
 jobs:
   release-please:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     outputs:
       releases_created: ${{ steps.release.outputs.releases_created }}
@@ -24,14 +33,15 @@ jobs:
 
   publish-npm:
     needs: release-please
-    if: needs.release-please.outputs.releases_created == 'true'
+    if: always() && (github.event_name == 'workflow_dispatch' || needs.release-please.outputs.releases_created == 'true')
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        package: ${{ fromJson(needs.release-please.outputs.paths_released) }}
+        package: ${{ fromJson(github.event_name == 'workflow_dispatch' && format('["{0}"]', inputs.package) || needs.release-please.outputs.paths_released) }}
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - name: Ensure optional local dotenv exists
@@ -39,10 +49,6 @@ jobs:
       - uses: jdx/mise-action@v2
         with:
           install: true
-      - name: Publish ${{ matrix.package }} to npm
-        run: |
-          printf '%s\n' '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$RUNNER_TEMP/npmrc"
-          NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/npmrc" mise exec -- npm publish --access public
+      - name: Publish ${{ matrix.package }} to npm with OIDC
+        run: mise exec -- npm publish --access public --provenance
         working-directory: ${{ matrix.package }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
