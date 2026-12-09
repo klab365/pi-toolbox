@@ -1,0 +1,10 @@
+{
+  "packages": {
+    "packages/pi-skill-azure-devops": {
+      "component": "pi-skill-azure-devops",
+      "release-type": "node",
+      "package-name": "@klab365/pi-skill-azure-devops"
+    }
+  },
+  "include-component-in-tag": true
+}

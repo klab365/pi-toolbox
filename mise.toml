@@ -1,0 +1,21 @@
+[tools]
+node = "lts"
+python = "3.14"
+
+[env]
+_.file = '.env'
+
+[tasks.tests]
+description = "Run package tests and validate each npm package tarball"
+run = """
+set -e
+for package in packages/*; do
+  [ -f "$package/package.json" ] || continue
+  npm test --prefix "$package"
+  (cd "$package" && npm pack --dry-run)
+done
+"""
+
+[tasks.test-azdo]
+description = "Run the opt-in, read-only Azure DevOps integration test"
+run = "npm run test:azdo --prefix packages/pi-skill-azure-devops"
