@@ -1,6 +1,6 @@
 {
   "name": "@klab365/pi-skill-azure-devops",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read-only Azure DevOps work item, pull request, and pipeline inspection skill for Pi",
   "license": "MIT",
   "publishConfig": {
@@ -14,11 +14,17 @@
     "!**/__pycache__/**",
     "!**/*.pyc"
   ],
-  "keywords": ["pi-package", "pi-skill", "azure-devops"],
+  "keywords": [
+    "pi-package",
+    "pi-skill",
+    "azure-devops"
+  ],
   "scripts": {
     "test": "python3 -m unittest tests.test_package tests.test_scripts tests.test_azdo_integration tests.test_pi_integration -v"
   },
   "pi": {
-    "skills": ["./skills"]
+    "skills": [
+      "./skills"
+    ]
   }
 }
