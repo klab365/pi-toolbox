@@ -1,0 +1,15 @@
+# Node.js dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS/editor files
+.DS_Store
+.idea/
+.vscode/
