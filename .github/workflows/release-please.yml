@@ -40,7 +40,9 @@ jobs:
         with:
           install: true
       - name: Publish ${{ matrix.package }} to npm
-        run: mise exec -- npm publish --access public
+        run: |
+          printf '%s\n' '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$RUNNER_TEMP/npmrc"
+          NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/npmrc" mise exec -- npm publish --access public
         working-directory: ${{ matrix.package }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
