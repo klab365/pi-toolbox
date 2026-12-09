@@ -1,6 +1,6 @@
 # Pi Azure DevOps skill
 
-A Pi skill for read-only inspection of Azure DevOps work items, pull requests, and pipeline runs/logs. Includes small Python 3 scripts and makes only Azure DevOps `GET` requests. Work-item attachment downloads write files locally.
+A Pi skill for read-only inspection of Azure DevOps work items, pull requests, and pipeline runs/logs. Uses the `azure-devops-node-api` SDK and makes only Azure DevOps read requests. Work-item attachment downloads write files locally.
 
 ## Install locally
 
@@ -18,7 +18,7 @@ pi install npm:@klab365/pi-skill-azure-devops
 
 ## Requirements
 
-- Python 3
+- Node.js 20+
 - `AZURE_DEVOPS_EXT_PAT` (or legacy `AZDO_PAT`) with the minimum read scopes for the requested resource
 - Optionally `AZDO_ORG` and `AZDO_PROJECT`; otherwise the scripts try to infer them from the current repository's Azure DevOps `origin` remote
 
