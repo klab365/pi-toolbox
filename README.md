@@ -17,18 +17,18 @@ pi install npm:@klab365/pi-skill-azure-devops
 
 ## Releases and CI
 
-GitHub Actions runs `mise run tests` on pull requests and pushes to `main`. This task runs each package's tests—including the read-only Azure DevOps live test—and validates its npm tarball. The Azure test needs `AZDO_PAT` with **Code: Read** and an active PR in the configured project.
+GitHub Actions runs `mise run tests` on pull requests and pushes to `main`. This task runs each package's tests—including a read-only Azure DevOps live test and a Pi/Ollama Cloud skill test—and validates its npm tarball. The Azure test needs `AZDO_PAT` with **Code: Read** and an active PR in the configured project. The Pi test requires `OLLAMA_API_KEY` and may incur cloud usage.
 
 Release Please manages independent package versions and changelogs. Each package gets its own `packages/<package>/CHANGELOG.md`; `changelog-path: "CHANGELOG.md"` is relative to that package's path in `.release-please-config.json`. When a package release is created, it is published publicly to npm.
 
 GitHub Actions configuration:
 
-- Secrets: `AZDO_PAT` and `NPM_TOKEN`.
+- Secrets: `AZDO_PAT`, `OLLAMA_API_KEY`, and `NPM_TOKEN`.
 - Organization/project: `AZDO_ORG` and `AZDO_PROJECT` as Actions variables or secrets.
 
 ## Ollama Cloud model
 
-The project-scoped Pi model configuration is in `.pi/agent/models.json` and uses `gemma4:31b-cloud` through `https://ollama.com/v1`. For local use, set `OLLAMA_API_KEY` in your ignored `.env` file (see `.env.example`). CI tests do not call the model.
+The project-scoped Pi model configuration is in `.pi/agent/models.json` and uses `gemma4:31b-cloud` through `https://ollama.com/v1`. For local tests and Pi usage, set `OLLAMA_API_KEY` in your ignored `.env` file (see `.env.example`).
 
 Start Pi with this agent directory so it loads the project model configuration:
 

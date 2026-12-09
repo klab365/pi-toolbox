@@ -2,13 +2,13 @@
 
 ## Tests
 
-Run all package tests—including the read-only Azure DevOps integration test—and validate publishable tarballs before opening a pull request:
+Run all package tests—including the read-only Azure DevOps integration test, Pi/Ollama skill test, and tarball validation—before opening a pull request:
 
 ```bash
 mise run tests
 ```
 
-The Azure integration test requires `AZDO_PAT` with **Code: Read**, `AZDO_ORG`, `AZDO_PROJECT`, and an active PR in the configured project. Do not expose credentials to untrusted pull requests.
+Tests require `AZDO_PAT` with **Code: Read**, `AZDO_ORG`, `AZDO_PROJECT`, `OLLAMA_API_KEY`, an active PR in the configured project, and access to the configured Ollama model. They can make live read-only Azure requests and Ollama Cloud requests; do not expose credentials to untrusted pull requests.
 
 ## Commits and releases
 

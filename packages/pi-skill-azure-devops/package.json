@@ -16,7 +16,7 @@
   ],
   "keywords": ["pi-package", "pi-skill", "azure-devops"],
   "scripts": {
-    "test": "python3 -m unittest tests.test_package tests.test_scripts tests.test_azdo_integration -v"
+    "test": "python3 -m unittest tests.test_package tests.test_scripts tests.test_azdo_integration tests.test_pi_integration -v"
   },
   "pi": {
     "skills": ["./skills"]

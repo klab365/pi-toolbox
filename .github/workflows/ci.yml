@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       AZDO_PAT: ${{ secrets.AZDO_PAT }}
+      OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
       AZDO_ORG: ${{ vars.AZDO_ORG || secrets.AZDO_ORG }}
       AZDO_PROJECT: ${{ vars.AZDO_PROJECT || secrets.AZDO_PROJECT }}
     steps:

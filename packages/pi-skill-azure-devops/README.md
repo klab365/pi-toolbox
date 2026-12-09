@@ -32,6 +32,6 @@ Run all package tests and validate npm tarballs from the repository root:
 mise run tests
 ```
 
-This includes the live read-only Azure DevOps test, which discovers an active PR and invokes the package's `azdo-prs.py show` command. Set `AZDO_PAT`, `AZDO_ORG`, and `AZDO_PROJECT` in `.env`; the PAT needs **Code: Read**, and the project must have an active PR. The test fails if credentials, access, or test data are missing. No LLM is used.
+This includes a live read-only Azure DevOps test and a Pi skill/model test using `gemma4:31b-cloud`. Set `AZDO_PAT`, `AZDO_ORG`, `AZDO_PROJECT`, and `OLLAMA_API_KEY` in `.env`. The Azure PAT needs **Code: Read**, and the project must have an active PR. Tests fail if credentials, access, or required test data are missing; the Pi test may incur cloud usage.
 
 The same test suite can be run for this package with `npm test --prefix packages/pi-skill-azure-devops`. No third-party test dependencies are required.

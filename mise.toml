@@ -1,12 +1,13 @@
 [tools]
 node = "lts"
 python = "3.14"
+pi = "1.8.0"
 
 [env]
 _.file = '.env'
 
 [tasks.tests]
-description = "Run package tests, including live integrations, and validate npm tarballs"
+description = "Run package tests, including Azure and Pi live integrations, and validate npm tarballs"
 run = """
 set -e
 for package in packages/*; do
