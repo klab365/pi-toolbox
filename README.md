@@ -23,8 +23,9 @@ Release Please manages independent package versions and changelogs. Each package
 
 GitHub Actions configuration:
 
-- Secrets: `AZDO_PAT`, `OLLAMA_API_KEY`, and `NPM_TOKEN`.
+- Secrets: `AZDO_PAT` and `OLLAMA_API_KEY`.
 - Organization/project: `AZDO_ORG` and `AZDO_PROJECT` as Actions variables or secrets.
+- npm publishing uses Trusted Publishing (OIDC); configure the GitHub Actions publisher on each npm package.
 
 ## Ollama Cloud model
 
