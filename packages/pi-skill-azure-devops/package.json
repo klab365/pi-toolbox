@@ -1,6 +1,6 @@
 {
   "name": "@klab365/pi-skill-azure-devops",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Read-only Azure DevOps work item, pull request, and pipeline inspection skill for Pi",
   "license": "MIT",
   "publishConfig": {
