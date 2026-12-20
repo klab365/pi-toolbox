@@ -1,6 +1,6 @@
 {
   "name": "@klab365/pi-agents-md-builder",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Guided AGENTS.md creation prompt for Pi",
   "license": "MIT",
   "repository": {
@@ -17,11 +17,17 @@
     "LICENSE",
     "prompts/create-agents.md"
   ],
-  "keywords": ["pi-package", "pi-prompt", "agents-md"],
+  "keywords": [
+    "pi-package",
+    "pi-prompt",
+    "agents-md"
+  ],
   "scripts": {
     "test": "node --test tests/*.test.cjs"
   },
   "pi": {
-    "prompts": ["./prompts"]
+    "prompts": [
+      "./prompts"
+    ]
   }
 }
