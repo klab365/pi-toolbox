@@ -15,6 +15,11 @@ test("Pi package manifest exposes the skill and Azure SDK dependency", () => {
   assert.equal(manifest.pi.skills[0], "./skills");
   assert.ok(manifest.dependencies["azure-devops-node-api"]);
   assert.equal(manifest.license, "MIT");
+  assert.deepEqual(manifest.repository, {
+    type: "git",
+    url: "https://github.com/klab365/pi-toolbox.git",
+    directory: "packages/pi-skill-azure-devops",
+  });
 });
 
 test("skill metadata and bundled Node scripts are present and parse", () => {
