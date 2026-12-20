@@ -10,6 +10,7 @@ on:
         required: true
         type: choice
         options:
+          - packages/pi-agents-md-builder
           - packages/pi-skill-azure-devops
           - packages/pi-skill-github
 
