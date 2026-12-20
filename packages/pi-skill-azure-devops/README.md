@@ -32,6 +32,6 @@ Run all package tests and validate npm tarballs from the repository root:
 mise run tests
 ```
 
-This includes a live read-only Azure DevOps test and a Pi skill/model test using `gemma4:31b-cloud`. Set `AZDO_PAT`, `AZDO_ORG`, `AZDO_PROJECT`, and `OLLAMA_API_KEY` in `.env`. The Azure PAT needs **Code: Read**, and the project must have an active PR. Tests fail if credentials, access, or required test data are missing; the Pi test may incur cloud usage.
+This includes a live read-only Azure DevOps test. Set `AZDO_PAT`, `AZDO_ORG`, `AZDO_PROJECT`, and `OLLAMA_API_KEY` in `.env`. The Azure PAT needs **Code: Read**, and the project must have an active PR. Tests fail if credentials, access, or required test data are missing. As part of `mise run tests`, the repository also runs shared Pi resource checks and one Ollama Cloud model request for each package that contains skills.
 
-The same test suite can be run for this package with `npm test --prefix packages/pi-skill-azure-devops`. No third-party test dependencies are required.
+Package-local tests can be run with `npm test --prefix packages/pi-skill-azure-devops`. The shared Pi resource and Ollama model integrations run from the repository root with `mise run tests`. No third-party test dependencies are required for the package-local tests.
