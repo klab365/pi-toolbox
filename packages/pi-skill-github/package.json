@@ -3,6 +3,11 @@
   "version": "0.2.0",
   "description": "GitHub issue, pull request, and Actions inspection and management skill for Pi",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/klab365/pi-toolbox.git",
+    "directory": "packages/pi-skill-github"
+  },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"

@@ -3,6 +3,11 @@
   "version": "0.3.0",
   "description": "Read-only Azure DevOps work item, pull request, and pipeline inspection skill for Pi",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/klab365/pi-toolbox.git",
+    "directory": "packages/pi-skill-azure-devops"
+  },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
