@@ -5,6 +5,12 @@
       "release-type": "node",
       "package-name": "@klab365/pi-skill-azure-devops",
       "changelog-path": "CHANGELOG.md"
+    },
+    "packages/pi-skill-github": {
+      "component": "pi-skill-github",
+      "release-type": "node",
+      "package-name": "@klab365/pi-skill-github",
+      "changelog-path": "CHANGELOG.md"
     }
   },
   "include-component-in-tag": true

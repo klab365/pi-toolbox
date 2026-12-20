@@ -1,6 +1,6 @@
 [tools]
 node = "lts"
-pi = "1.8.0"
+pi = "latest"
 
 [env]
 _.file = '.env'
@@ -9,10 +9,15 @@ _.file = '.env'
 description = "Start isolated Pi with toolbox package resources only"
 run = "node scripts/dev-pi.cjs"
 
+[tasks.setup-npm-trust]
+description = "Publish a new npm package and configure Trusted Publishing interactively"
+run = "node scripts/setup-npm-trust.cjs \"$@\""
+
 [tasks.tests]
 description = "Run package tests, Pi resource and Ollama model integrations, and validate npm tarballs"
 run = """
 set -e
+node --test scripts/*.test.cjs
 for package in packages/*; do
   [ -f "$package/package.json" ] || continue
   npm ci --prefix "$package"
