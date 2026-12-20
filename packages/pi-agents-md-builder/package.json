@@ -1,0 +1,24 @@
+{
+  "name": "@klab365/pi-agents-md-builder",
+  "version": "0.1.0",
+  "description": "Guided AGENTS.md creation prompt for Pi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/klab365/pi-toolbox.git",
+    "directory": "packages/pi-agents-md-builder"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "files": [
+    "README.md",
+    "LICENSE",
+    "prompts/create-agents.md"
+  ],
+  "keywords": ["pi-package", "pi-prompt", "agents-md"],
+  "pi": {
+    "prompts": ["./prompts"]
+  }
+}

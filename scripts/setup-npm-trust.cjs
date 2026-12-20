@@ -28,6 +28,11 @@ if (typeof manifest.name !== "string" || !/^@klab365\/[a-z0-9][a-z0-9._-]*$/.tes
 const registry = "https://registry.npmjs.org/";
 const repo = "klab365/pi-toolbox";
 const workflow = "release-please.yml";
+const repository = manifest.repository;
+if (!repository || repository.type !== "git" || repository.url !== `https://github.com/${repo}.git` || repository.directory !== `packages/${name}`) {
+  console.error(`Set package.json repository to { "type": "git", "url": "https://github.com/${repo}.git", "directory": "packages/${name}" } before continuing.`);
+  process.exit(1);
+}
 
 function npm(args, options = {}) {
   const result = spawnSync("npm", [...args, "--registry", registry], { cwd: packageDir, ...options });

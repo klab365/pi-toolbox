@@ -11,6 +11,7 @@ A collection of independently installable packages for Pi: skills, extensions, p
 
 Available packages:
 
+- `pi-agents-md-builder` — guided creation and improvement of project-specific AGENTS.md files.
 - `pi-skill-azure-devops` — read-only Azure DevOps inspection.
 - `pi-skill-github` — inspect and manage GitHub issues, pull requests, and Actions using `gh`.
 
