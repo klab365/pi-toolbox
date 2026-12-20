@@ -5,6 +5,10 @@ pi = "1.8.0"
 [env]
 _.file = '.env'
 
+[tasks.dev-pi]
+description = "Start isolated Pi with toolbox package resources only"
+run = "node scripts/dev-pi.cjs"
+
 [tasks.tests]
 description = "Run package tests, Pi resource and Ollama model integrations, and validate npm tarballs"
 run = """

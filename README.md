@@ -30,3 +30,7 @@ GitHub Actions configuration:
 ## Pi resource smoke tests
 
 `mise run tests` automatically checks that Pi loads resources from every package's conventional `extensions/`, `skills/`, `prompts/`, and `themes/` directories. For packages with skills, it also makes one live Ollama Cloud request using a temporary model configuration. Set `OLLAMA_API_KEY` in `.env` locally and as a GitHub Actions secret in CI. No project-level `.pi` configuration is needed.
+
+## Local Pi development
+
+Run `mise run dev-pi` to start Pi with this repository's package resources in an isolated temporary agent directory. The launcher reuses the local Pi model catalog and `auth.json` when present, and inherits the current environment. Package extensions execute with your user permissions and may access files, network, and credentials available to the process. The temporary agent directory is removed when Pi exits.
