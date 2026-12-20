@@ -1,6 +1,6 @@
 [tools]
 node = "lts"
-pi = "1.8.0"
+pi = "latest"
 
 [env]
 _.file = '.env'
