@@ -18,4 +18,5 @@ This repository contains independently installable Pi packages. Keep each packag
 - Preserve least-privilege behavior. Extensions execute with the user's permissions; clearly document network access, file writes, and required credentials.
 - Never commit credentials, tokens, generated artifacts, or local dependency directories.
 - Run the narrowest relevant validation for changed packages before reporting completion.
+- In PR descriptions, summarize validation commands and outcomes concisely; never paste raw command output or logs. Distinguish local checks from CI results, and update the PR description when CI finishes.
 - Do not publish or deploy packages unless explicitly requested.
