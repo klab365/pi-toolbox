@@ -15,6 +15,8 @@ Available packages:
 - `pi-skill-azure-devops` — read-only Azure DevOps inspection.
 - `pi-skill-github` — inspect and manage GitHub issues, pull requests, and Actions using `gh`.
 
+`pi-questionnaire` is a private shared library, not a standalone Pi package or npm publication. The builder bundles it in its npm tarball; see the builder README for local setup.
+
 Install a package locally from the repository root with `pi install ./packages/<package-directory>`. After publishing, install Azure DevOps with:
 
 ```bash
@@ -25,7 +27,7 @@ pi install npm:@klab365/pi-skill-azure-devops
 
 GitHub Actions runs `mise run tests` on pull requests and pushes to `main`. This task runs each package's tests—including a read-only Azure DevOps live test—validates each npm tarball, and tests Pi resources in every package's conventional `extensions/`, `skills/`, `prompts/`, and `themes/` directories. The Azure test needs `AZDO_PAT` with **Code: Read** and an active PR in the configured project. Pi skill packages also get a live Ollama Cloud model test and require `OLLAMA_API_KEY`.
 
-Release Please manages independent package versions and changelogs. Each package gets its own `packages/<package>/CHANGELOG.md`; `changelog-path: "CHANGELOG.md"` is relative to that package's path in `.release-please-config.json`. When a package release is created, it is published publicly to npm.
+Release Please manages independent package versions and changelogs. Each package gets its own `packages/<package>/CHANGELOG.md`; `changelog-path: "CHANGELOG.md"` is relative to that package's path in `.release-please-config.json`. When a publishable package release is created, it is published publicly to npm. Private libraries are tested but excluded from the release configuration.
 
 GitHub Actions configuration:
 

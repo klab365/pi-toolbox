@@ -15,7 +15,8 @@
   "files": [
     "README.md",
     "LICENSE",
-    "prompts/create-agents.md"
+    "prompts/create-agents.md",
+    "src/index.mjs"
   ],
   "keywords": [
     "pi-package",
@@ -23,9 +24,15 @@
     "agents-md"
   ],
   "scripts": {
+    "prepack": "node scripts/check-bundle.cjs",
     "test": "node --test tests/*.test.cjs"
   },
+  "dependencies": {
+    "@klab365/pi-questionnaire": "file:../pi-questionnaire"
+  },
+  "bundleDependencies": ["@klab365/pi-questionnaire"],
   "pi": {
+    "extensions": ["./src/index.mjs"],
     "prompts": [
       "./prompts"
     ]

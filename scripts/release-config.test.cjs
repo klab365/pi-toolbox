@@ -8,7 +8,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const readJson = (file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
 
-test("every package is registered consistently for releases", () => {
+test("every publishable package is registered consistently for releases", () => {
   const config = readJson(".release-please-config.json").packages;
   const versions = readJson(".release-please-manifest.json");
   const workflow = fs.readFileSync(path.join(root, ".github/workflows/release-please.yml"), "utf8");
@@ -17,7 +17,9 @@ test("every package is registered consistently for releases", () => {
   const options = optionsBlock[1].trim().split("\n").map((line) => line.trim().replace(/^- /, ""));
   const packages = fs.readdirSync(path.join(root, "packages"), { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(root, "packages", entry.name, "package.json")))
-    .map((entry) => `packages/${entry.name}`).sort();
+    .map((entry) => `packages/${entry.name}`)
+    .filter((packagePath) => readJson(`${packagePath}/package.json`).private !== true)
+    .sort();
   assert.deepEqual(Object.keys(config).sort(), packages, "Release Please config must list all packages");
   assert.deepEqual(Object.keys(versions).sort(), packages, "Release Please manifest must list all packages");
   assert.deepEqual(options.sort(), packages, "Manual publish options must list all packages");
