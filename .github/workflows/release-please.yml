@@ -11,6 +11,7 @@ on:
         type: choice
         options:
           - packages/pi-skill-azure-devops
+          - packages/pi-skill-github
 
 permissions:
   contents: write

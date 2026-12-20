@@ -1,3 +1,4 @@
 {
-  "packages/pi-skill-azure-devops": "0.3.0"
+  "packages/pi-skill-azure-devops": "0.3.0",
+  "packages/pi-skill-github": "0.1.0"
 }

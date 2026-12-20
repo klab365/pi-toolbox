@@ -9,6 +9,11 @@ A collection of independently installable packages for Pi: skills, extensions, p
 - `.agents/skills/` — repository-local agent skills (not published as packages)
 - `AGENTS.md` — instructions for agents working in this repository
 
+Available packages:
+
+- `pi-skill-azure-devops` — read-only Azure DevOps inspection.
+- `pi-skill-github` — inspect and manage GitHub issues, pull requests, and Actions using `gh`.
+
 Install a package locally from the repository root with `pi install ./packages/<package-directory>`. After publishing, install Azure DevOps with:
 
 ```bash
@@ -26,6 +31,18 @@ GitHub Actions configuration:
 - Secrets: `AZDO_PAT` and `OLLAMA_API_KEY`.
 - Organization/project: `AZDO_ORG` and `AZDO_PROJECT` as Actions variables or secrets.
 - npm publishing uses Trusted Publishing (OIDC); configure the GitHub Actions publisher on each npm package.
+
+### Set up npm Trusted Publishing
+
+Log in with `npm login`, then run:
+
+```bash
+mise run setup-npm-trust -- pi-skill-github
+```
+
+This needs npm 11.15 or newer, account-level 2FA, and write access to the package. If npm reports that the package does not exist, the script offers to publish the local package version publicly; it publishes only after explicit confirmation, then waits up to three minutes for registry visibility. A 404 can also mean insufficient access, so verify the package name and account before confirming. npm displays existing trust configurations interactively. Only if npm reports no configurations, type `yes` at the script's prompt; npm then asks for confirmation and creates a publisher for `klab365/pi-toolbox`, workflow `release-please.yml`, with publish permission. Otherwise press Enter and review the existing configurations manually, including their workflow and permissions. It contacts npm and can publish the package and change its publisher configuration after confirmation; it does not store tokens itself.
+
+The `npm trust` CLI requires the package to exist first. If registry processing takes longer than three minutes, wait and rerun the command rather than publishing again. Commit and merge the package and release configuration before using Release Please for subsequent versions; npm versions already published cannot be reused. See [npm Trusted Publishers](https://docs.npmjs.com/trusted-publishers/).
 
 ## Pi resource smoke tests
 
