@@ -1,5 +1,5 @@
 {
-  "packages/pi-agents-md-builder": "0.2.0",
+  "packages/pi-agents-md-builder": "0.3.0",
   "packages/pi-skill-azure-devops": "0.3.1",
   "packages/pi-skill-github": "0.2.1"
 }
