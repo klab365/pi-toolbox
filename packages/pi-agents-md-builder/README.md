@@ -8,10 +8,11 @@ From the repository root:
 
 ```bash
 npm --prefix packages/pi-agents-md-builder ci
+npm --prefix packages/pi-agents-md-builder run build
 pi install ./packages/pi-agents-md-builder
 ```
 
-The builder declares `pi-questionnaire` as a local npm dependency. `npm ci` installs a real copy (using this package's `.npmrc`), which npm includes in the builder tarball via `bundleDependencies`. Run `npm ci` again after changing the sibling library. `npm pack` checks that the installed copy is present and current. Published npm tarballs need neither the sibling directory nor a separate dependency installation. A git or local checkout needs both sibling directories and `npm ci` before loading or packing the extension.
+The builder declares the sibling `pi-questionnaire` as a local development dependency. The esbuild build bundles its code into `dist/index.mjs`; run the build again after changing either package. `npm pack` and `npm publish` build automatically after development dependencies are installed. Published npm tarballs need neither the sibling directory nor a separate runtime dependency. A git or local checkout needs both sibling directories, `npm ci`, and a build before loading the extension.
 
 Run `/reload` in an existing Pi session, then use `/create-agents` or `/create-agents path/to/project`. The prompt shows a draft or proposed changes and asks for approval before writing. It does not overwrite an existing `AGENTS.md` without approval.
 

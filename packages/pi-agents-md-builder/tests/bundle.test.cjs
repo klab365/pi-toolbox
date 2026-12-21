@@ -12,16 +12,17 @@ test("packed builder is self-contained and registers a working tool", async () =
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "pi-builder-test-"));
   try {
     const packed = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", temp], { cwd: root, encoding: "utf8" }))[0];
-    assert.ok(packed.bundled.includes("@klab365/pi-questionnaire"));
+    assert.ok(packed.files.some((file) => file.path === "dist/index.mjs"));
+    assert.ok(!packed.files.some((file) => file.path.startsWith("node_modules/")));
     const consumer = path.join(temp, "consumer");
     fs.mkdirSync(consumer);
     fs.writeFileSync(path.join(consumer, "package.json"), '{"private":true}');
     execFileSync("npm", ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", path.join(temp, packed.filename)], { cwd: consumer });
     const pkg = path.join(consumer, "node_modules/@klab365/pi-agents-md-builder");
     const manifest = JSON.parse(fs.readFileSync(path.join(pkg, "package.json"), "utf8"));
-    assert.deepEqual(manifest.pi.extensions, ["./src/index.mjs"]);
-    assert.ok(fs.existsSync(path.join(pkg, "node_modules/@klab365/pi-questionnaire/src/questionnaire.mjs")));
-    const extension = await import(pathToFileURL(path.join(pkg, "src/index.mjs")).href);
+    assert.deepEqual(manifest.pi.extensions, ["./dist/index.mjs"]);
+    assert.equal(manifest.dependencies?.["@klab365/pi-questionnaire"], undefined);
+    const extension = await import(pathToFileURL(path.join(pkg, "dist/index.mjs")).href);
     let tool;
     extension.default({ registerTool(definition) { tool = definition; } });
     assert.equal(tool.name, "questionnaire");
