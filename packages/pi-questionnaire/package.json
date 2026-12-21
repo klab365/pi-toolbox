@@ -1,0 +1,12 @@
+{
+  "name": "@klab365/pi-questionnaire",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable single-question dialogs for Pi extensions",
+  "exports": "./src/questionnaire.mjs",
+  "files": ["src/questionnaire.mjs", "README.md"],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

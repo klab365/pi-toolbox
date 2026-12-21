@@ -51,6 +51,10 @@ jobs:
       - uses: jdx/mise-action@v2
         with:
           install: true
+      - name: Install builder dependencies for bundling
+        if: matrix.package == 'packages/pi-agents-md-builder'
+        run: mise exec -- npm ci
+        working-directory: ${{ matrix.package }}
       - name: Publish ${{ matrix.package }} to npm with OIDC
         run: mise exec -- npm publish --access public --provenance
         working-directory: ${{ matrix.package }}
