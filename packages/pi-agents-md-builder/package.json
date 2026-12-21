@@ -1,6 +1,6 @@
 {
   "name": "@klab365/pi-agents-md-builder",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Guided AGENTS.md creation prompt for Pi",
   "license": "MIT",
   "repository": {

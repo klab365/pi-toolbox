@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/klab365/pi-toolbox/compare/pi-agents-md-builder-v0.2.0...pi-agents-md-builder-v0.3.0) (2026-12-21)
+
+
+### Features
+
+* add reusable questionnaire to agents builder ([09708f0](https://github.com/klab365/pi-toolbox/commit/09708f0049e5b3bc52d0446f9b9d78685a4b0b2d))
+* add reusable questionnaire to agents builder ([626b415](https://github.com/klab365/pi-toolbox/commit/626b41558a3b8a2e887a4865c6b496dcc3039fad))
+
 ## [0.2.0](https://github.com/klab365/pi-toolbox/compare/pi-agents-md-builder-v0.1.0...pi-agents-md-builder-v0.2.0) (2026-12-20)
 
 
